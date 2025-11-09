@@ -1,0 +1,25 @@
+# ==============================
+# CodeIgniter 4 - Public .htaccess
+# ==============================
+
+Options -Indexes
+RewriteEngine On
+RewriteBase /pp2025/pp2025proyectofinalErickCuzco202010383/public
+
+# Redirigir con o sin barra final
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} (.+)/$
+RewriteRule ^ %1 [L,R=301]
+
+# Evitar acceso a carpetas del sistema
+RewriteCond %{REQUEST_URI} ^(system|app|writable) [NC]
+RewriteRule ^ - [F,L]
+
+# Redirigir todas las peticiones a index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php/$1 [L,QSA]
+
+# Asegurar el encabezado Authorization
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
